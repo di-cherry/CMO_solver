@@ -1,0 +1,57 @@
+﻿<Window x:Class="СМО_решение_wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:СМО_решение_wpf"
+        mc:Ignorable="d"
+        Title="Калькулятор СМО" Height="550" Width="800">
+    <Grid Margin="10">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Меню выбора типа СМО -->
+        <StackPanel Grid.Column="0" Margin="5">
+            <TextBlock Text="Тип системы"/>
+
+            <ComboBox x:Name="SmoTypeCombo" Margin="0 5 0 10">
+                <ComboBoxItem Content="Одноканальная с отказами" Tag="1"/>
+                <ComboBoxItem Content="Многоканальная с отказами" Tag="2"/>
+                <ComboBoxItem Content="Одноканальная с неограниченной очередью" Tag="3"/>
+                <ComboBoxItem Content="Многоканальная с неограниченной очередью" Tag="4"/>
+                <ComboBoxItem Content="С ограниченной очередью" Tag="5"/>
+            </ComboBox>
+
+            <TextBlock Text="Единица времени"/>
+            <ComboBox x:Name="TimeUnitCombo" Margin="0 5 0 10">
+                <ComboBoxItem Content="час" Tag="1"/>
+                <ComboBoxItem Content="мин" Tag="2"/>
+                <ComboBoxItem Content="сек" Tag="3"/>
+                <ComboBoxItem Content="сутки" Tag="4"/>
+            </ComboBox>
+
+            <TextBlock Text="Интенсивность потока заявок (λ)"/>
+            <TextBox x:Name="LambdaBox" Margin="0 5 0 10"/>
+
+            <TextBlock Text="Интенсивность обслуживания (μ)"/>
+            <TextBox x:Name="MuBox" Margin="0 5 0 10"/>
+
+            <TextBlock Text="Число каналов (n)"/>
+            <TextBox x:Name="NBox" Margin="0 5 0 10"/>
+
+            <TextBlock Text="Макс. длина очереди (m)"/>
+            <TextBox x:Name="MBox" Margin="0 5 0 10"/>
+
+            <Button Content="Рассчитать" Click="Calc_Click" Height="40" />
+        </StackPanel>
+
+        <!-- Вывод -->
+        <TextBox x:Name="OutputBox" Grid.Column="1" Margin="10"
+                 IsReadOnly="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 FontFamily="Consolas" FontSize="14"/>
+    </Grid>
+</Window>
